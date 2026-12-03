@@ -1,12 +1,12 @@
-<!--	SOFCOM 26/27 -->
-<!--	pom-xml para el proyecto p4-servidor -->
+<!-- SOFCOM 26/27 -->
+<!-- pom-xml para el proyecto p4-servidor -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>es.upm.dte.softcom</groupId>
-	<artifactId>p4-servidor</artifactId>
+	<artifactId>p4-servidor-priv</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -14,7 +14,7 @@
 		<maven.compiler.target>25</maven.compiler.target>
 		<cxf.version>4.2.4</cxf.version>
 		<jackson.version>2.23.0</jackson.version>
-		<swagger.version>5.36.0</swagger.version>
+		<swagger.version>5.32.6</swagger.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -43,10 +43,10 @@
 			<version>4.0.3</version>
 		</dependency>
 		<dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 			<version>${jackson.version}</version>
-        </dependency>
+		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.jakarta.rs</groupId>
 			<artifactId>jackson-jakarta-rs-json-provider</artifactId>
@@ -67,6 +67,17 @@
 			<artifactId>slf4j-simple</artifactId>
 			<version>2.0.20</version>
 			<scope>runtime</scope>
+		</dependency>
+		<!-- Estas dependencias son para obtener la especificación WADL en JSON -->
+		<dependency>
+			<groupId>org.apache.cxf</groupId>
+			<artifactId>cxf-rt-rs-extension-providers</artifactId>
+			<version>${cxf.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.codehaus.jettison</groupId>
+			<artifactId>jettison</artifactId>
+			<version>1.5.8</version>
 		</dependency>
 	</dependencies>
 </project>
