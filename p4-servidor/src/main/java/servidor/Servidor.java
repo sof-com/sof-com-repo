@@ -25,23 +25,32 @@ import com.fasterxml.jackson.jakarta.rs.yaml.JacksonYAMLProvider;
  * <p>NO SE DEBEN REALIZAR MODIFICACIONES EN ESTA CLASE.</p>
  */
 public class Servidor {
-	
+
+	public static final String DIRECCION = "http://localhost:8080/";
+
 	public static void main(String[] args) {
 		final JAXRSServerFactoryBean factoryBean = new JAXRSServerFactoryBean();
 		
-		factoryBean.setResourceClasses(AdaptadorOperacionesCalculadoraREST.class);
-		factoryBean.setResourceProvider(AdaptadorOperacionesCalculadoraREST.class,
-		new SingletonResourceProvider(new AdaptadorOperacionesCalculadoraREST()));
-// A utilizar para implementar dispatching.
-//		factoryBean.setResourceClasses(DispatcherCalculadoraREST.class);
-//		factoryBean.setResourceProvider(DispatcherCalculadoraREST.class,
-//				new SingletonResourceProvider(new DispatcherCalculadoraREST()));
+		// Recurso raíz: el dispatcher. AdaptadorOperacionesCalculadoraREST NO se
+		// registra: es una clase de subrecurso que devuelve el localizador.
+		factoryBean.setResourceClasses(DispatcherCalculadoraREST.class);
+		factoryBean.setResourceProvider(DispatcherCalculadoraREST.class,
+				new SingletonResourceProvider(new DispatcherCalculadoraREST()));
 		
-		factoryBean.setAddress("http://localhost:8080/");
+		// XML (JAXB) está disponible por defecto. Se añaden JSON y YAML (Jackson).
 		factoryBean.setProviders(Arrays.asList(new JacksonJsonProvider(), new JacksonYAMLProvider()));
+		
 		enableOpenAPI(factoryBean);
+
+		factoryBean.setAddress("http://localhost:8080/");
 		final Server server = factoryBean.create();
+		
+		System.out.println("Servidor preparado en " + DIRECCION + "calculadora");
+		System.out.println("Swagger UI: " + DIRECCION + "api-docs");
+		System.out.println("Especificación OpenAPI: " + DIRECCION + "openapi.{json|yaml}");
 	}
+	
+	// Especificación OpenAPI disponible en /openapi.{json|yaml} y Swagger UI en /api-docs
 	private static void enableOpenAPI(JAXRSServerFactoryBean factoryBean) {
 		final OpenApiFeature feature = new OpenApiFeature();
 		feature.setTitle("API REST de la práctica 4 de SOFCOM 26/27");
